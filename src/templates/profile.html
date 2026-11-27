@@ -1,0 +1,222 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Мой профиль — Dota Tinder
+{% endblock %}
+
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h2 class="mb-4">
+                    Профиль игрока: {{ current_user.nickname }}
+                </h2>
+
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label for="mmr" class="form-label">
+                                MMR
+                            </label>
+
+                            <input
+                                id="mmr"
+                                type="number"
+                                min="0"
+                                name="mmr"
+                                class="form-control"
+                                value="{{ current_user.mmr or 0 }}"
+                            >
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label for="age" class="form-label">
+                                Возраст
+                            </label>
+
+                            <input
+                                id="age"
+                                type="number"
+                                min="13"
+                                max="100"
+                                name="age"
+                                class="form-control"
+                                value="{{ current_user.age or '' }}"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label for="roles" class="form-label">
+                            Игровые роли
+                        </label>
+
+                        <input
+                            id="roles"
+                            type="text"
+                            name="roles"
+                            class="form-control"
+                            maxlength="120"
+                            placeholder="Керри, Мид, Саппорт"
+                            value="{{ current_user.roles or '' }}"
+                        >
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label for="timezone" class="form-label">
+                                Часовой пояс
+                            </label>
+
+                            <input
+                                id="timezone"
+                                type="text"
+                                name="timezone"
+                                class="form-control"
+                                maxlength="50"
+                                placeholder="UTC+3"
+                                value="{{ current_user.timezone or '' }}"
+                            >
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label for="playtime" class="form-label">
+                                Время игры
+                            </label>
+
+                            <input
+                                id="playtime"
+                                type="text"
+                                name="playtime"
+                                class="form-control"
+                                maxlength="100"
+                                placeholder="Вечером 19:00-23:00"
+                                value="{{ current_user.playtime or '' }}"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-check mb-4">
+
+                        <input
+                            id="has_mic"
+                            type="checkbox"
+                            name="has_mic"
+                            class="form-check-input"
+                            {% if current_user.has_mic %}checked{% endif %}
+                        >
+
+                        <label for="has_mic" class="form-check-label">
+                            У меня есть микрофон
+                        </label>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <h5 class="mb-2">
+                        Контакты
+                    </h5>
+
+                    <p class="text-muted small">
+                        Контакты хранятся в зашифрованном виде.
+                        Здесь их видит владелец профиля.
+                        Доступ других игроков должен проверяться
+                        сервером после взаимного мэтча.
+                    </p>
+
+
+                    <div class="mb-3">
+
+                        <label for="telegram" class="form-label">
+                            Telegram
+                        </label>
+
+                        <input
+                            id="telegram"
+                            type="text"
+                            name="telegram"
+                            class="form-control"
+                            maxlength="255"
+                            placeholder="@username"
+                            value="{{ decrypted_tg or '' }}"
+                        >
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label for="discord" class="form-label">
+                            Discord
+                        </label>
+
+                        <input
+                            id="discord"
+                            type="text"
+                            name="discord"
+                            class="form-control"
+                            maxlength="255"
+                            placeholder="Discord username"
+                            value="{{ decrypted_ds or '' }}"
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                    >
+                        Сохранить профиль
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

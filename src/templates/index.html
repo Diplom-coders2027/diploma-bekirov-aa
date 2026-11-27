@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Dota Tinder — поиск напарников
+{% endblock %}
+
+
+{% block content %}
+
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+
+    <h1 class="display-5 fw-bold">
+        Dota Tinder
+    </h1>
+
+
+    {% if current_user.is_authenticated %}
+
+        <p class="lead mt-3">
+            Привет,
+            <strong>{{ current_user.nickname }}</strong>!
+        </p>
+
+        <p>
+            Заполни анкету и приготовься искать тиммейтов.
+        </p>
+
+        <a
+            href="{{ url_for('profile') }}"
+            class="btn btn-primary btn-lg mt-2"
+        >
+            Перейти в мой профиль
+        </a>
+
+    {% else %}
+
+        <p class="lead mt-3">
+            Найди напарников для Dota 2 по ролям и MMR.
+        </p>
+
+        <p class="text-muted">
+            Заполни профиль и ищи игроков для совместной игры.
+        </p>
+
+        <div class="d-flex justify-content-center gap-2 mt-3">
+
+            <a
+                href="{{ url_for('login') }}"
+                class="btn btn-primary btn-lg"
+            >
+                Войти
+            </a>
+
+            <a
+                href="{{ url_for('register') }}"
+                class="btn btn-success btn-lg"
+            >
+                Регистрация
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
