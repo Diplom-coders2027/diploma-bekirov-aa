@@ -1,26 +1,120 @@
 
-<!DOCTYPE html>
-<html>
-<head><title>Регистрация</title></head>
-<body>
-    <h2>Регистрация в Dota Tinder</h2>
-    
-    <!-- Вывод сообщений об ошибках или успехе -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        {% for category, message in messages %}
-          <p style="color: {% if category == 'error' %}red{% else %}green{% endif %};"><b>{{ message }}</b></p>
-        {% endfor %}
-      {% endif %}
-    {% endwith %}
+{% extends "base.html" %}
 
-    <form method="POST">
-        <p>Никнейм: <input type="text" name="nickname" required></p>
-        <p>Email: <input type="email" name="email" required></p>
-        <p>Пароль: <input type="password" name="password" required></p>
-        <button type="submit">Зарегистрироваться</button>
-    </form>
-    <br>
-    <a href="/login">Уже есть аккаунт? Войти</a>
-</body>
-</html>
+{% block title %}
+Регистрация — Dota Tinder
+{% endblock %}
+
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h2 class="text-center mb-4">
+                    Регистрация
+                </h2>
+
+                <form method="POST">
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+                    <div class="mb-3">
+
+                        <label for="nickname" class="form-label">
+                            Игровой никнейм
+                        </label>
+
+                        <input
+                            id="nickname"
+                            type="text"
+                            name="nickname"
+                            class="form-control"
+                            maxlength="80"
+                            placeholder="Например, DotaPlayer"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label for="email" class="form-label">
+                            Email
+                        </label>
+
+                        <input
+                            id="email"
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            maxlength="120"
+                            placeholder="example@mail.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label for="password" class="form-label">
+                            Пароль
+                        </label>
+
+                        <input
+                            id="password"
+                            type="password"
+                            name="password"
+                            class="form-control"
+                            minlength="8"
+                            maxlength="128"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <div class="form-text">
+                            Минимум 8 символов.
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-success w-100"
+                    >
+                        Создать аккаунт
+                    </button>
+
+                </form>
+
+
+                <p class="text-center mt-3 mb-0">
+
+                    Уже есть аккаунт?
+
+                    <a href="{{ url_for('login') }}">
+                        Войти
+                    </a>
+
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
