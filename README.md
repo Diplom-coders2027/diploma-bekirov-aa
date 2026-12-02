@@ -1,10 +1,10 @@
-# Шаблон выпускного проекта (Диплом)
+# Dota Tinder
 
 [![GitHub template](https://img.shields.io/badge/GitHub-Template-blue?logo=github)](https://github.com/)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg)](https://conventionalcommits.org)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Данный репозиторий является официальным шаблоном для выполнения выпускного дипломного проекта студентов **3 и 5 курса** курсов программирования.
+Дипломный проект о поиске напарников для Dota 2. В текущей версии доступны регистрация, вход и редактирование своего профиля.
 
 ---
 
@@ -12,59 +12,53 @@
 
 | Параметр | Значение |
 | :--- | :--- |
-| **Тема проекта** | *Разработка программного комплекса для...* |
-| **Студент** | Фамилия Имя Отчество |
-| **Курс / Группа** | 3 курс / 5 курс, Группа XXX |
-| **Преподаватель** | Фамилия Имя Отчество |
+| **Тема проекта** | *Тиндер для дотеров* |
+| **Студент** | Бекиров Андрей Андреевич |
+| **Курс / Группа** | 3 курс Группа Краснодарская |
+| **Преподаватель** | Ярош Павел Владимирович |
 | **Учебный год** | 2026 / 2027 |
 
 ---
 
 ## 🛠 Технологический стек
 
-- **Backend:** `Language / Framework` (например, Python / FastAPI, Go, Java / Spring Boot, C++ / Qt)
-- **Frontend:** `Framework / Library` (например, TypeScript / React, Vue, Desktop UI)
-- **База данных:** `Database` (например, PostgreSQL, Redis, ClickHouse)
-- **Инфраструктура / CI/CD:** Docker, Docker Compose, GitHub Actions
-- **Документация:** Markdown / LaTeX / Typst, PlantUML / Mermaid / draw.io
+- **Backend** — Python 3.12, Flask, SQLAlchemy
+- **Интерфейс** — Jinja, HTML и CSS
+- **Хранилище** — SQLite
+- **Запуск и проверки** — Docker Compose и GitHub Actions
 
 ---
 
-## 🚀 Быстрый старт (локальный запуск)
+## Быстрый старт
 
-Проект спроектирован для запуска в 2–3 команды с использованием Docker Compose:
+Скопируйте `.env.example` в `.env` (`cp .env.example .env` или `Copy-Item .env.example .env` в PowerShell).
+Сгенерируйте два ключа с помощью Python 3.12 и заполните соответствующие поля в `.env`:
 
 ```bash
-# 1. Склонировать репозиторий
-git clone https://github.com/Diplom-coders2027/<ВАШ_РЕПОЗИТОРИЙ>.git
-cd <ВАШ_РЕПОЗИТОРИЙ>
+python -c "import secrets; print(secrets.token_hex(32))"
+python -c "import base64, secrets; print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())"
+```
 
-# 2. Скопировать конфигурацию переменных окружения
-cp .env.example .env
+Первая команда выдаёт `SECRET_KEY`, вторая — `ENCRYPTION_KEY`. Сохраняйте ключ шифрования между запусками, иначе приложение не сможет прочитать ранее сохранённые контакты.
 
-# 3. Запустить проект и сервисы
+### Docker
+
+```bash
 docker compose up --build
 ```
 
-> **Примечание:** После запуска приложение будет доступно по адресу `http://localhost:8080`, документация API — по адресу `http://localhost:8080/docs`.
+Приложение доступно на `http://127.0.0.1:8080`. Порт можно задать в `APP_PORT`. База SQLite хранится в томе Compose `app_data`.
 
-### Альтернативный запуск без Docker
+### Python без Docker
 
-<details>
-<summary>Инструкция для локального окружения</summary>
+Создайте и активируйте виртуальное окружение Python 3.12. Затем выполните:
 
 ```bash
-# Установка зависимостей
-make install   # или npm install / poetry install / pip install -r requirements.txt
-
-# Запуск тестов
-make test
-
-# Запуск в режиме разработки
-make run
+python -m pip install -r requirements.txt
+python src/app.py
 ```
 
-</details>
+SQLite создаст `src/dota_tinder.db` при первом запуске. Для этой версии используйте новую базу. Для переноса контактов со старой схемы нужна отдельная миграция.
 
 ---
 
@@ -86,11 +80,11 @@ make run
 ├── .env.example                 # Пример конфигурационных переменных
 ├── .gitignore                   # Защита от мусора и утечек секретов
 ├── CONTRIBUTING.md              # Регламент разработки, Git Flow и защита main
-├── docker-compose.yml           # Стартовая конфигурация сервисов и базы данных
-├── Dockerfile                   # Базовый Dockerfile проекта
+├── docker-compose.yml           # Запуск приложения и том SQLite
+├── Dockerfile                   # Образ Flask-приложения
 ├── GUIDELINE.md                 # Пошаговое руководство от клонирования до защиты
 ├── LICENSE                      # Лицензия MIT
-├── Makefile                     # Команды быстрого старта (make run, test, lint)
+├── Makefile                     # Команды установки, запуска и проверки синтаксиса
 ├── README.md                    # Паспорт проекта и инструкции
 └── setup.sh                     # Скрипт создания шаблона в организации GitHub
 ```

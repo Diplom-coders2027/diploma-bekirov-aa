@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!requirements.txt
+!src/
+!src/*.py
+!src/templates/
+!src/templates/*.html

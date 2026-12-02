@@ -1,14 +1,13 @@
-# ==============================================================================
-# Стартовый Dockerfile проекта
-# Замените его содержимое на образ вашего стека (Python, Node.js, Go, Java и т.д.)
-# ==============================================================================
+FROM python:3.12-slim
 
-FROM alpine:latest
-
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 
-# Копирование исходного кода проекта
-COPY ./src /app/src
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src/ src/
+RUN mkdir -p /app/data && chown 10001:10001 /app/data
 
-# Заглушка команды по умолчанию (замените на команду запуска вашего сервиса)
-CMD ["sh", "-c", "echo 'Сервис запущен! Замените Dockerfile на конфигурацию вашего стека.' && sleep infinity"]
+USER 10001:10001
+EXPOSE 8080
+CMD ["python", "src/app.py"]
