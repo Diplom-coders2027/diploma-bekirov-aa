@@ -1,6 +1,9 @@
 name: PR Verification
 
 on:
+  push:
+    branches:
+      - feature/likes-matches-v2
   pull_request:
     branches: [ main ]
 
