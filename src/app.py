@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 from models import db, User, Like, Skip
 from crypto import encrypt_data, decrypt_data
 from flask import abort, send_from_directory
+from sqlalchemy import event
+from zoneinfo import available_timezones
 # Загружаем .env до импорта crypto.py
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
@@ -135,6 +137,17 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 # Подключаем SQLAlchemy
 db.init_app(app)
 
+
+# Включаем проверку внешних ключей SQLite
+with app.app_context():
+
+    @event.listens_for(db.engine, "connect")
+    def enable_sqlite_foreign_keys(dbapi_connection, connection_record):
+
+        if db.engine.dialect.name == "sqlite":
+            cursor = dbapi_connection.cursor()
+            cursor.execute("PRAGMA foreign_keys = ON")
+            cursor.close()
 
 # Подключаем CSRF один раз
 csrf = CSRFProtect(app)
@@ -577,8 +590,8 @@ def profile():
 
     
     timezone_options = [
-    (f"UTC{offset:+d}", f"UTC{offset:+d}")
-    for offset in range(-12, 15)
+        (timezone, timezone)
+        for timezone in sorted(available_timezones())
     ]
 
 
@@ -601,6 +614,10 @@ def profile():
         raw_age = (request.form.get("age") or "").strip()
 
         # Проверяем MMR
+        if raw_mmr.startswith("-"):
+            flash("MMR не может быть отрицательным!", "error")
+            return redirect(url_for("profile"))
+
         if raw_mmr and not (
             raw_mmr.isascii() and raw_mmr.isdigit()
         ):
@@ -631,7 +648,10 @@ def profile():
             return redirect(url_for("profile"))
 
         if age is not None and not 13 <= age <= 100:
-            flash("Возраст должен быть от 13 до 100 лет!", "error")
+            flash(
+                "Укажите допустимый возраст от 13 до 100 лет!",
+                "error"
+            )
             return redirect(url_for("profile"))
 
         # =====================================
@@ -651,10 +671,13 @@ def profile():
             return redirect(url_for("profile"))
 
         allowed_timezones = {
-    ""
-} | {
-    value for value, label in timezone_options
-}
+            value for value, label in timezone_options
+        }
+
+        allowed_timezones.add("")
+
+        if current_user.timezone:
+            allowed_timezones.add(current_user.timezone)
         # Разрешаем сохранить старый часовой пояс,
         # пока пользователь сам его не изменит.
         
@@ -775,9 +798,11 @@ def profile():
         current_user.bio = bio or None
         current_user.timezone = timezone or None
         current_user.has_mic = has_mic
-
         current_user.playtime_start = playtime_start or None
         current_user.playtime_end = playtime_end or None
+        current_user.playtime = (
+            (request.form.get("playtime") or "").strip() or None
+        )
 
         current_user.voice_platform = voice_platform or None
         current_user.voice_platform_other = voice_platform_other

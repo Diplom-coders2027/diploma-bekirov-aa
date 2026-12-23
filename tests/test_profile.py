@@ -46,7 +46,6 @@ def test_profile_update(client):
     )
 
     assert response.status_code == 302
-
     user = User.query.filter_by(
         email="profile@example.com"
     ).first()
