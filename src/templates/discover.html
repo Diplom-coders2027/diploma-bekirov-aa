@@ -1,0 +1,377 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Поиск игроков — Dota Tinder
+{% endblock %}
+
+{% block content %}
+
+<section class="discover-page">
+
+    <header class="discover-header">
+
+        <span class="hero-badge">
+            FIND YOUR TEAM • DOTA 2
+        </span>
+
+        <h1 class="discover-title">
+            Найди своего тиммейта
+        </h1>
+
+        <p class="discover-subtitle">
+            Оцени анкету и найди игрока для совместных побед.
+        </p>
+
+    </header>
+
+    {% if player %}
+
+        <div class="swipe-card">
+
+            <!-- ФОТО ИЛИ ВИДЕО -->
+
+            <div class="swipe-card-cover">
+
+                {% if player.cover_filename %}
+
+                    {% if player.cover_media_type == "image" %}
+
+                        <img
+                            src="{{ url_for('profile_cover', user_id=player.id) }}"
+                            alt="Обложка игрока {{ player.nickname }}"
+                            class="swipe-cover-media"
+                        >
+
+                    {% elif player.cover_media_type == "video" %}
+
+                        <video
+                            class="swipe-cover-media"
+                            controls
+                            playsinline
+                            preload="metadata"
+                        >
+                            <source
+                                src="{{ url_for('profile_cover', user_id=player.id) }}"
+                            >
+                            Браузер не поддерживает воспроизведение видео.
+                        </video>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="swipe-cover-placeholder">
+                        <span>⚔</span>
+                        <p>Игрок пока не добавил обложку</p>
+                    </div>
+
+                {% endif %}
+
+                <div class="swipe-cover-gradient"></div>
+
+                <div class="swipe-player-heading">
+
+                    <span class="player-label">
+                        DOTA 2 PLAYER
+                    </span>
+
+                    <h2>
+                        {{ player.nickname }}
+                    </h2>
+
+                    <span class="player-mmr">
+                        {{ player.mmr }} MMR
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- ИНФОРМАЦИЯ ИГРОКА -->
+
+            <div class="swipe-card-content">
+            
+            <!-- ОПИСАНИЕ ИГРОКА -->
+
+            {% if player.bio %}
+
+                <div class="swipe-bio">
+
+                    <h3 class="swipe-bio-title">
+                        Об игроке
+                    </h3>
+
+                    <p class="swipe-bio-text">
+                        {{ player.bio }}
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+                <div class="swipe-info-grid">
+
+                    <div class="swipe-info-item">
+                        <span class="info-label">
+                            Игровые роли
+                        </span>
+
+                        <span class="info-value">
+                            {{ player.roles or "Не указаны" }}
+                        </span>
+                    </div>
+
+                    <div class="swipe-info-item">
+                        <span class="info-label">
+                            Возраст
+                        </span>
+
+                        <span class="info-value">
+                            {{ player.age if player.age is not none else "Не указан" }}
+                        </span>
+                    </div>
+
+                    <div class="swipe-info-item">
+                        <span class="info-label">
+                            Микрофон
+                        </span>
+
+                        <span class="info-value">
+                            {% if player.has_mic %}
+                                Есть
+                            {% else %}
+                                Нет
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="swipe-info-item">
+                        <span class="info-label">
+                            Часовой пояс
+                        </span>
+
+                        <span class="info-value">
+                            {{ player.timezone or "Не указан" }}
+                        </span>
+                    </div>
+
+                    <div class="swipe-info-item">
+                        <span class="info-label">
+                            Время игры
+                        </span>
+
+                        <span class="info-value">
+                            {% if player.playtime_start and player.playtime_end %}
+                                {{ player.playtime_start }} — {{ player.playtime_end }}
+                            {% else %}
+                                Не указано
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="swipe-info-item">
+                        <span class="info-label">
+                            Голосовое общение
+                        </span>
+
+                        <span class="info-value">
+
+                            {% if player.voice_platform == "discord" %}
+                                Discord
+
+                            {% elif player.voice_platform == "vk_calls" %}
+                                VK Calls
+
+                            {% elif player.voice_platform == "max" %}
+                                MAX
+
+                            {% elif player.voice_platform == "steam" %}
+                                Steam
+
+                            {% elif player.voice_platform == "dota2" %}
+                                Голосовой чат Dota 2
+
+                            {% elif player.voice_platform == "other" %}
+                                {{ player.voice_platform_other or "Другое приложение" }}
+
+                            {% else %}
+                                Не выбрано
+                            {% endif %}
+
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- КНОПКИ ДЕЙСТВИЙ -->
+
+                <div class="swipe-actions">
+                <form
+                    method="POST"
+                    action="{{ url_for('skip_player', user_id=player.id) }}"
+                    class="swipe-action-form"
+                    data-swipe="skip"
+                >
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="swipe-action-button swipe-skip"
+                        >
+                            <span>✕</span>
+                            Пропустить
+                        </button>
+
+                    </form>
+
+                   <form
+                        method="POST"
+                        action="{{ url_for('like_player', user_id=player.id) }}"
+                        class="swipe-action-form"
+                        data-swipe="like"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="swipe-action-button swipe-like"
+                        >
+                            <span>♥</span>
+                            Нравится
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="discover-empty">
+
+            <div class="empty-icon">⚔</div>
+
+            <h2>
+                Пока игроков нет
+            </h2>
+
+            <p>
+                Ты просмотрел все доступные анкеты.
+                Загляни позже — возможно, появятся новые игроки!
+            </p>
+
+            <a
+                href="{{ url_for('profile') }}"
+                class="hero-button hero-button-primary"
+            >
+                Перейти в профиль
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+<script>
+document.addEventListener("submit", async function(event) {
+
+    const form = event.target;
+
+    if (!form.matches(".swipe-action-form")) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const card = document.querySelector(".swipe-card");
+    const button = form.querySelector("button[type='submit']");
+
+    if (!card || !button || button.disabled) {
+        return;
+    }
+
+    const direction = form.dataset.swipe === "like"
+        ? "swipe-out-right"
+        : "swipe-out-left";
+
+    button.disabled = true;
+
+    card.classList.add(direction);
+
+    await new Promise(resolve => setTimeout(resolve, 300));
+
+    try {
+
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            credentials: "same-origin",
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Ошибка обработки действия");
+        }
+
+        const html = await response.text();
+
+        const newDocument = new DOMParser().parseFromString(
+            html,
+            "text/html"
+        );
+
+        const newMain = newDocument.querySelector("main.app-main");
+        const currentMain = document.querySelector("main.app-main");
+
+        if (!newMain || !currentMain) {
+            throw new Error("Не удалось загрузить следующую анкету");
+        }
+
+        currentMain.innerHTML = newMain.innerHTML;
+
+        const nextCard = currentMain.querySelector(".swipe-card");
+
+        if (nextCard) {
+            nextCard.classList.add("swipe-in");
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    nextCard.classList.add("swipe-in-active");
+                });
+            });
+
+            setTimeout(() => {
+                nextCard.classList.remove(
+                    "swipe-in",
+                    "swipe-in-active"
+                );
+            }, 450);
+        }
+
+    } catch (error) {
+
+        console.error("Swipe error:", error);
+        window.location.reload();
+
+    }
+
+});
+</script>
+
+{% endblock %}

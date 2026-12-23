@@ -5,64 +5,81 @@
 Dota Tinder — поиск напарников
 {% endblock %}
 
-
 {% block content %}
 
-<div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+<section class="hero-panel">
 
-    <h1 class="display-5 fw-bold">
-        Dota Tinder
-    </h1>
+    <div class="hero-content">
 
+        <span class="hero-badge">
+            DOTA 2 • FIND YOUR TEAM
+        </span>
 
-    {% if current_user.is_authenticated %}
+        <h1 class="hero-title">
+            Dota Tinder
+        </h1>
 
-        <p class="lead mt-3">
-            Привет,
-            <strong>{{ current_user.nickname }}</strong>!
+        <p class="hero-subtitle">
+            Найди свою команду для побед!
         </p>
 
-        <p>
-            Заполни анкету и приготовься искать тиммейтов.
-        </p>
+        {% if current_user.is_authenticated %}
 
-        <a
-            href="{{ url_for('profile') }}"
-            class="btn btn-primary btn-lg mt-2"
-        >
-            Перейти в мой профиль
-        </a>
+            <p class="hero-description">
+                Привет, <strong>{{ current_user.nickname }}</strong>!
+            </p>
 
-    {% else %}
+            <p class="hero-description">
+                Найди игроков, которые подходят твоему стилю игры.
+            </p>
 
-        <p class="lead mt-3">
-            Найди напарников для Dota 2 по ролям и MMR.
-        </p>
+            <div class="hero-actions">
 
-        <p class="text-muted">
-            Заполни профиль и ищи игроков для совместной игры.
-        </p>
+                <a
+                    href="{{ url_for('discover') }}"
+                    class="hero-button hero-button-primary"
+                >
+                    Найти тиммейтов
+                </a>
 
-        <div class="d-flex justify-content-center gap-2 mt-3">
+                <a
+                    href="{{ url_for('profile') }}"
+                    class="hero-button hero-button-secondary"
+                >
+                    Мой профиль
+                </a>
 
-            <a
-                href="{{ url_for('login') }}"
-                class="btn btn-primary btn-lg"
-            >
-                Войти
-            </a>
+            </div>
 
-            <a
-                href="{{ url_for('register') }}"
-                class="btn btn-success btn-lg"
-            >
-                Регистрация
-            </a>
+        {% else %}
 
-        </div>
+            <p class="hero-description">
+                Находи напарников по MMR, ролям и игровому времени.
+                Собирай команду и поднимай рейтинг вместе!
+            </p>
 
-    {% endif %}
+            <div class="hero-actions">
 
-</div>
+                <a
+                    href="{{ url_for('login') }}"
+                    class="hero-button hero-button-primary"
+                >
+                    Войти
+                </a>
+
+                <a
+                    href="{{ url_for('register') }}"
+                    class="hero-button hero-button-secondary"
+                >
+                    Создать аккаунт
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
 
 {% endblock %}
