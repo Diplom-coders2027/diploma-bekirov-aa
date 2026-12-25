@@ -5,115 +5,121 @@
 Регистрация — Dota Tinder
 {% endblock %}
 
-
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="auth-layout">
 
-    <div class="col-md-6">
+    <section class="form-panel auth-panel">
 
-        <div class="card shadow-sm">
-            <div class="card-body">
+        <div class="form-header">
 
-                <h2 class="text-center mb-4">
-                    Регистрация
-                </h2>
+            <span class="hero-badge">
+                JOIN THE TEAM • DOTA 2
+            </span>
 
-                <form method="POST">
+            <h1 class="form-heading">
+                Присоединяйся к команде!
+            </h1>
 
-                    <input
-                        type="hidden"
-                        name="csrf_token"
-                        value="{{ csrf_token() }}"
-                    >
+            <p class="form-subtitle">
+                Создай профиль и найди своих будущих тиммейтов.
+            </p>
 
-                    <div class="mb-3">
+        </div>
 
-                        <label for="nickname" class="form-label">
-                            Игровой никнейм
-                        </label>
+        <form method="POST">
 
-                        <input
-                            id="nickname"
-                            type="text"
-                            name="nickname"
-                            class="form-control"
-                            maxlength="80"
-                            placeholder="Например, DotaPlayer"
-                            required
-                        >
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
 
-                    </div>
+            <div class="mb-4">
 
+                <label for="nickname" class="app-form-label">
+                    Игровой никнейм
+                </label>
 
-                    <div class="mb-3">
+                <input
+                    id="nickname"
+                    type="text"
+                    name="nickname"
+                    class="form-control app-input"
+                    maxlength="80"
+                    placeholder="Например, DotaPlayer"
+                    autocomplete="nickname"
+                    required
+                >
 
-                        <label for="email" class="form-label">
-                            Email
-                        </label>
+            </div>
 
-                        <input
-                            id="email"
-                            type="email"
-                            name="email"
-                            class="form-control"
-                            maxlength="120"
-                            placeholder="example@mail.com"
-                            autocomplete="email"
-                            required
-                        >
+            <div class="mb-4">
 
-                    </div>
+                <label for="email" class="app-form-label">
+                    Email
+                </label>
 
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    class="form-control app-input"
+                    maxlength="120"
+                    placeholder="example@mail.com"
+                    autocomplete="email"
+                    required
+                >
 
-                    <div class="mb-3">
+            </div>
 
-                        <label for="password" class="form-label">
-                            Пароль
-                        </label>
+            <div class="mb-3">
 
-                        <input
-                            id="password"
-                            type="password"
-                            name="password"
-                            class="form-control"
-                            minlength="8"
-                            maxlength="128"
-                            autocomplete="new-password"
-                            required
-                        >
+                <label for="password" class="app-form-label">
+                    Пароль
+                </label>
 
-                        <div class="form-text">
-                            Минимум 8 символов.
-                        </div>
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    class="form-control app-input"
+                    minlength="8"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    placeholder="Придумай пароль"
+                    required
+                >
 
-                    </div>
-
-
-                    <button
-                        type="submit"
-                        class="btn btn-success w-100"
-                    >
-                        Создать аккаунт
-                    </button>
-
-                </form>
-
-
-                <p class="text-center mt-3 mb-0">
-
-                    Уже есть аккаунт?
-
-                    <a href="{{ url_for('login') }}">
-                        Войти
-                    </a>
-
+                <p class="register-hint">
+                    Минимум 8 символов.
                 </p>
 
             </div>
+
+            <button
+                type="submit"
+                class="app-submit-button"
+            >
+                Создать аккаунт
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+
+            <p>Уже есть аккаунт?</p>
+
+            <a
+                href="{{ url_for('login') }}"
+                class="auth-link"
+            >
+                Войти
+            </a>
+
         </div>
 
-    </div>
+    </section>
 
 </div>
 

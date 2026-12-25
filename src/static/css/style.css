@@ -1,0 +1,1247 @@
+
+/* =========================================
+   DOTA TINDER — MAIN DESIGN SYSTEM
+========================================= */
+
+:root {
+    --bg-main: #0b1020;
+    --bg-panel: #151c32;
+    --bg-input: #0c1327;
+
+    --accent: #8b5cf6;
+    --accent-light: #a78bfa;
+    --accent-dark: #713bd1;
+
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+
+    --border: rgba(167, 139, 250, 0.22);
+    --border-strong: rgba(139, 92, 246, 0.5);
+
+    --radius: 18px;
+}
+
+/* =========================================
+   ОБЩИЕ СТИЛИ
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body.app-body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-main);
+
+    background:
+        radial-gradient(
+            ellipse at 15% 10%,
+            rgba(139, 92, 246, 0.17),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 85%,
+            rgba(59, 130, 246, 0.12),
+            transparent 40%
+        ),
+        var(--bg-main);
+
+    background-attachment: fixed;
+}
+
+.app-main {
+    min-height: calc(100vh - 80px);
+    padding-top: 35px;
+    padding-bottom: 60px;
+}
+
+/* =========================================
+   ВЕРХНЯЯ НАВИГАЦИЯ
+========================================= */
+
+body.app-body .app-navbar {
+    position: relative;
+    z-index: 10;
+    padding: 15px 0;
+
+    background: linear-gradient(
+        100deg,
+        #080b18,
+        #21113d,
+        #0b1930
+    ) !important;
+
+    border-bottom: 2px solid var(--accent-dark);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.app-navbar form {
+    margin: 0;
+}
+
+body.app-body .app-navbar .navbar-brand.app-brand {
+    color: #d8c4ff !important;
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 18px rgba(139, 92, 246, 0.55);
+    transition: 0.2s ease;
+}
+
+.app-brand:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 25px rgba(167, 139, 250, 0.9);
+}
+
+body.app-body .app-navbar .navbar-nav {
+    gap: 8px;
+}
+
+body.app-body .app-navbar .navbar-nav .app-nav-link {
+    padding: 10px 16px;
+
+    color: #eee8ff !important;
+    background: rgba(139, 92, 246, 0.10) !important;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+body.app-body .app-navbar .navbar-nav .app-nav-link:hover {
+    color: #ffffff !important;
+    background: var(--accent-dark) !important;
+    border-color: var(--accent-light);
+
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.3);
+    transform: translateY(-2px);
+}
+
+.app-navbar .navbar-toggler {
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+}
+
+.app-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+/* =========================================
+   УВЕДОМЛЕНИЯ
+========================================= */
+
+.app-main .alert {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.app-main .alert-success {
+    color: #bbf7d0;
+    background: #102b25;
+    border-color: #166534;
+}
+
+.app-main .alert-danger {
+    color: #fecaca;
+    background: #35151c;
+    border-color: #991b1b;
+}
+
+.app-main .btn-close {
+    filter: invert(1);
+}
+
+/* =========================================
+   ОБЩИЕ ЭЛЕМЕНТЫ И ЗАГОЛОВКИ
+========================================= */
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-bottom: 20px;
+
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.12);
+
+    border: 1px solid var(--border-strong);
+    border-radius: 30px;
+
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.form-heading {
+    margin-bottom: 10px;
+
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 900;
+}
+
+.form-subtitle {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* =========================================
+   ГЛАВНАЯ СТРАНИЦА
+========================================= */
+
+.hero-panel {
+    position: relative;
+    overflow: hidden;
+
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 80px 35px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(139, 92, 246, 0.3),
+            transparent 60%
+        ),
+        linear-gradient(145deg, #171d35, #101629);
+
+    border: 1px solid var(--border-strong);
+    border-radius: 26px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hero-content {
+    position: relative;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    margin-bottom: 15px;
+
+    color: #ffffff;
+    font-size: clamp(2.8rem, 7vw, 4.8rem);
+    font-weight: 950;
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    margin-bottom: 20px;
+
+    color: #c4b5fd;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.hero-description {
+    color: #cbd5e1;
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+.hero-description strong {
+    color: #c4b5fd;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 32px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 13px 28px;
+
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.hero-button:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.hero-button-primary {
+    background: linear-gradient(135deg, #7c3aed, #6366f1);
+    box-shadow: 0 7px 22px rgba(124, 58, 237, 0.3);
+}
+
+.hero-button-primary:hover {
+    background: linear-gradient(135deg, #8b5cf6, #818cf8);
+}
+
+.hero-button-secondary {
+    background: rgba(139, 92, 246, 0.08);
+    border-color: var(--accent);
+}
+
+.hero-button-secondary:hover {
+    background: rgba(139, 92, 246, 0.25);
+    border-color: var(--accent-light);
+}
+
+/* =========================================
+   ОБЩИЕ ПАНЕЛИ ФОРМ
+========================================= */
+
+.form-panel {
+    width: 100%;
+    max-width: 850px;
+
+    padding: 40px;
+
+    background: linear-gradient(145deg, #171d35, #101629);
+
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.35);
+}
+
+.form-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+/* Подписи */
+
+.app-form-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #d8dced;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* Поля ввода */
+
+.form-panel .form-control.app-input {
+    width: 100%;
+    min-height: 50px;
+
+    padding: 12px 15px;
+
+    color: #f1f5f9 !important;
+    background: #0c1327 !important;
+
+    border: 1px solid #394365 !important;
+    border-radius: 11px;
+
+    font-size: 0.96rem;
+
+    transition: all 0.2s ease;
+}
+
+.form-panel .form-control.app-input::placeholder {
+    color: #77839d !important;
+}
+
+.form-panel .form-control.app-input:focus {
+    color: #ffffff !important;
+    background: #111a32 !important;
+
+    border-color: var(--accent) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.2),
+        0 0 18px rgba(139, 92, 246, 0.15) !important;
+
+    outline: none;
+}
+
+/* Кнопка отправки формы */
+
+.app-submit-button {
+    width: 100%;
+    min-height: 52px;
+
+    padding: 12px 20px;
+
+    color: #ffffff;
+    background: linear-gradient(135deg, #7c3aed, #6366f1);
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 1.03rem;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.app-submit-button:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #8b5cf6, #818cf8);
+
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.35);
+    transform: translateY(-2px);
+}
+
+.app-submit-button:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   ВХОД И РЕГИСТРАЦИЯ
+========================================= */
+
+.auth-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 65vh;
+    padding: 30px 0;
+}
+
+.auth-panel {
+    max-width: 520px;
+    padding: 42px;
+}
+
+.auth-panel .form-heading {
+    font-size: 2.2rem;
+}
+
+.auth-panel .form-header {
+    margin-bottom: 35px;
+}
+
+.auth-footer {
+    margin-top: 28px;
+    padding-top: 22px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+}
+
+.auth-footer p {
+    display: inline;
+    margin: 0;
+
+    color: var(--text-muted);
+}
+
+.auth-link {
+    display: inline-block;
+    margin-left: 5px;
+
+    color: #bca3ff;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.auth-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.register-hint {
+    margin-top: 9px;
+    margin-bottom: 0;
+
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   ПРОФИЛЬ ИГРОКА
+========================================= */
+
+.profile-layout {
+    display: flex;
+    justify-content: center;
+
+    padding: 15px 0 40px;
+}
+
+.profile-panel {
+    max-width: 850px;
+}
+
+.player-name {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 18px;
+
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.14);
+
+    border: 1px solid var(--border-strong);
+    border-radius: 30px;
+
+    font-weight: 800;
+}
+
+/* Заголовки блоков профиля */
+
+.form-section-title {
+    margin-bottom: 20px;
+
+    color: #c4b5fd;
+    font-weight: 800;
+}
+
+/* Микрофон */
+
+.app-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.app-check input {
+    width: 19px;
+    height: 19px;
+
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.app-check label {
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+/* Разделитель */
+
+.app-divider {
+    height: 1px;
+    margin: 30px 0;
+
+    background: rgba(148, 163, 184, 0.2);
+}
+
+/* Информация о контактах */
+
+.app-hint {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+/* =========================================
+   ЛЕНТА ИГРОКОВ
+========================================= */
+
+.discover-page {
+    padding: 15px 0 40px;
+}
+
+.discover-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.discover-title {
+    margin-bottom: 12px;
+
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+}
+
+.discover-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* Сетка игроков */
+
+.player-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+}
+
+/* Карточка */
+
+.player-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 25px;
+
+    background: linear-gradient(145deg, #171d35, #101629);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+
+    transition: all 0.25s ease;
+}
+
+.player-card:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--accent);
+
+    box-shadow: 0 18px 40px rgba(124, 58, 237, 0.2);
+}
+
+.player-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.player-label {
+    color: #a78bfa;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.player-mmr {
+    padding: 7px 12px;
+
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.15);
+
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 20px;
+
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+/* Аватар */
+
+.player-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 82px;
+    height: 82px;
+    margin: 28px auto 15px;
+
+    color: #ffffff;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+
+    border: 2px solid rgba(167, 139, 250, 0.7);
+    border-radius: 50%;
+
+    font-size: 2.2rem;
+    font-weight: 900;
+
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+}
+
+/* Никнейм */
+
+.player-nickname {
+    margin-bottom: 25px;
+
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* Информация игрока */
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.player-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 11px 13px;
+
+    background: rgba(12, 19, 39, 0.75);
+
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 10px;
+}
+
+.info-label {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.info-value {
+    color: #e2e8f0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Пустая лента */
+
+.discover-empty {
+    padding: 60px 20px;
+
+    background: linear-gradient(145deg, #171d35, #101629);
+
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    text-align: center;
+}
+
+.empty-icon {
+    margin-bottom: 15px;
+    color: #a78bfa;
+    font-size: 3rem;
+}
+
+.discover-empty h2 {
+    color: #ffffff;
+    font-weight: 900;
+}
+
+.discover-empty p {
+    margin-top: 12px;
+    margin-bottom: 25px;
+
+    color: var(--text-muted);
+}
+
+/* =========================================
+   ДОСТУПНОСТЬ И АДАПТИВНОСТЬ
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+
+    .app-main {
+        padding-top: 22px;
+    }
+
+    .app-navbar .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .app-navbar .navbar-nav {
+        align-items: stretch !important;
+    }
+
+    .app-navbar .app-nav-link {
+        text-align: center;
+    }
+
+    .hero-panel {
+        padding: 55px 20px;
+    }
+
+    .form-panel {
+        padding: 28px 20px;
+    }
+
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .app-brand {
+        font-size: 1.45rem !important;
+    }
+
+    .hero-title {
+        font-size: 2.3rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.15rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-button {
+        width: 100%;
+    }
+
+    .auth-panel .form-heading {
+        font-size: 1.8rem;
+    }
+
+    .player-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .player-card {
+        padding: 20px;
+    }
+
+}
+
+/* =========================================
+   КНОПКИ ЛАЙКА И ПРОПУСКА
+========================================= */
+
+.player-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.player-actions form {
+    flex: 1;
+    margin: 0;
+}
+
+.player-action-button {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px;
+
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.95rem;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.like-button {
+    color: #ffffff;
+    background: linear-gradient(135deg, #9333ea, #7c3aed);
+    border: 1px solid #a78bfa;
+}
+
+.like-button:hover {
+    background: linear-gradient(135deg, #a855f7, #8b5cf6);
+    box-shadow: 0 5px 18px rgba(139, 92, 246, 0.35);
+    transform: translateY(-2px);
+}
+
+.skip-button {
+    color: #cbd5e1;
+    background: #222b42;
+    border: 1px solid #475569;
+}
+
+.skip-button:hover {
+    color: #ffffff;
+    background: #39445e;
+    border-color: #94a3b8;
+    transform: translateY(-2px);
+}
+
+.player-action-button:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 380px) {
+    .player-actions {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   ЗАГРУЗКА ОБЛОЖКИ ПРОФИЛЯ
+========================================= */
+
+.cover-preview {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 18px;
+    background: #0c1327;
+}
+
+.profile-cover-media {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+.cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    margin: 20px 0;
+    color: #a78bfa;
+    background: #101629;
+    border: 2px dashed rgba(139, 92, 246, 0.45);
+    border-radius: 16px;
+}
+
+.cover-placeholder span {
+    font-size: 2.5rem;
+}
+
+.cover-placeholder p {
+    margin: 0;
+    color: #94a3b8;
+}
+
+.cover-upload-form {
+    margin-top: 20px;
+}
+
+.cover-upload-form input[type="file"] {
+    padding: 12px;
+}
+
+.cover-upload-form input[type="file"]::file-selector-button {
+    color: white;
+    background: #713bd1;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.cover-upload-form input[type="file"]::file-selector-button:hover {
+    background: #8b5cf6;
+}
+
+/* =========================================
+   ОДНА БОЛЬШАЯ КАРТОЧКА ИГРОКА
+========================================= */
+
+.swipe-card {
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #171d35, #101629);
+
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 24px;
+
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.4);
+}
+
+/* Обложка */
+
+.swipe-card-cover {
+    position: relative;
+    height: 390px;
+    overflow: hidden;
+    background: #101629;
+}
+
+.swipe-cover-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.swipe-cover-gradient {
+    position: absolute;
+    inset: 40% 0 0;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(8, 11, 24, 0.95)
+    );
+
+    pointer-events: none;
+}
+
+.swipe-cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    height: 100%;
+
+    color: #a78bfa;
+    background: linear-gradient(145deg, #21113d, #101629);
+}
+
+.swipe-cover-placeholder span {
+    font-size: 4rem;
+}
+
+.swipe-cover-placeholder p {
+    color: #cbd5e1;
+}
+
+/* Имя и MMR поверх обложки */
+
+.swipe-player-heading {
+    position: absolute;
+    z-index: 2;
+    left: 25px;
+    right: 25px;
+    bottom: 20px;
+}
+
+.swipe-player-heading h2 {
+    margin: 10px 0;
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+/* Информация */
+
+.swipe-card-content {
+    padding: 25px;
+}
+
+.swipe-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.swipe-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+    padding: 13px;
+
+    background: rgba(12, 19, 39, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 12px;
+}
+
+.swipe-info-item .info-value {
+    overflow-wrap: anywhere;
+}
+
+/* Кнопки */
+
+.swipe-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.swipe-actions form {
+    width: 100%;
+    margin: 0;
+}
+
+.swipe-action-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 55px;
+    padding: 12px;
+
+    color: #ffffff;
+    border-radius: 30px;
+
+    font-weight: 800;
+    font-size: 1rem;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.swipe-action-button span {
+    font-size: 1.3rem;
+}
+
+.swipe-skip {
+    background: #29334c;
+    border: 1px solid #53617f;
+}
+
+.swipe-skip:hover {
+    background: #39445e;
+    transform: translateY(-3px);
+}
+
+.swipe-like {
+    background: linear-gradient(135deg, #9333ea, #713bd1);
+    border: 1px solid #a78bfa;
+}
+
+.swipe-like:hover {
+    background: linear-gradient(135deg, #a855f7, #8b5cf6);
+    box-shadow: 0 7px 22px rgba(139, 92, 246, 0.35);
+    transform: translateY(-3px);
+}
+
+.swipe-action-button:active {
+    transform: translateY(0);
+}
+
+/* Телефоны */
+
+@media (max-width: 576px) {
+
+    .swipe-card {
+        border-radius: 18px;
+    }
+
+    .swipe-card-cover {
+        height: 310px;
+    }
+
+    .swipe-card-content {
+        padding: 18px;
+    }
+
+    .swipe-player-heading h2 {
+        font-size: 1.7rem;
+    }
+
+    .swipe-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .swipe-action-button {
+        font-size: 0.88rem;
+        padding: 10px 7px;
+    }
+
+}
+
+/* =========================================
+   ОПИСАНИЕ ИГРОКА
+========================================= */
+
+.form-panel textarea.app-input {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.bio-counter {
+    margin-top: 8px;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    text-align: right;
+    transition: color 0.2s ease;
+}
+
+.bio-counter-warning {
+    color: #fbbf24;
+    font-weight: 700;
+}
+
+/* =========================================
+   ОПИСАНИЕ ИГРОКА В КАРТОЧКЕ
+========================================= */
+
+.swipe-bio {
+    margin-bottom: 22px;
+    padding: 17px;
+
+    background: rgba(139, 92, 246, 0.09);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 14px;
+}
+
+.swipe-bio-title {
+    margin-bottom: 10px;
+    color: #c4b5fd;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.swipe-bio-text {
+    margin: 0;
+    color: #e2e8f0;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   АНИМАЦИЯ СВАЙПОВ
+========================================= */
+
+.swipe-card {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    will-change: transform, opacity;
+}
+
+.swipe-card.swipe-out-left {
+    transform: translateX(-120%) rotate(-15deg);
+    opacity: 0;
+}
+
+.swipe-card.swipe-out-right {
+    transform: translateX(120%) rotate(15deg);
+    opacity: 0;
+}
+
+.swipe-card.swipe-in {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+}
+
+.swipe-card.swipe-in-active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.swipe-action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .swipe-card {
+        transition: none;
+    }
+}
