@@ -6,6 +6,7 @@ from pathlib import Path
 from datetime import datetime
 from dotenv import load_dotenv
 from models import db, User, Like, Skip
+from matching import calculate_compatibility
 from crypto import encrypt_data, decrypt_data
 from flask import abort, send_from_directory
 from sqlalchemy import event
@@ -192,7 +193,7 @@ def index():
 @login_required
 def discover():
 
-    # Получаем лайкнутых игроков
+    # Получаем лайкнутых игроков.
     liked_ids = [
         like.receiver_id
         for like in Like.query.filter_by(
@@ -200,7 +201,7 @@ def discover():
         ).all()
     ]
 
-    # Получаем пропущенных игроков
+    # Получаем пропущенных игроков.
     skipped_ids = [
         skip.receiver_id
         for skip in Skip.query.filter_by(
@@ -208,68 +209,66 @@ def discover():
         ).all()
     ]
 
+    # Объединяем исключённых пользователей.
     excluded_ids = set(liked_ids + skipped_ids)
 
-    # Исключаем самого себя
+    # Исключаем самого себя.
     query = User.query.filter(
         User.id != current_user.id
     )
 
-    # Исключаем уже просмотренных игроков
+    # Исключаем уже просмотренных игроков.
     if excluded_ids:
         query = query.filter(
             ~User.id.in_(excluded_ids)
         )
 
-    # Получаем только одну анкету
-    player = query.order_by(
-        User.mmr.desc(),
-        User.id.asc()
-    ).first()
+    # Получаем кандидатов из базы данных.
+    candidates = query.all()
 
-    return render_template(
-        "discover.html",
-        player=player
-    )
+    # Рассчитываем совместимость с каждым кандидатом.
+    ranked_candidates = []
 
-
-    # Получаем лайки текущего пользователя
-    liked_ids = [
-        like.receiver_id
-        for like in Like.query.filter_by(
-            sender_id=current_user.id
-        ).all()
-    ]
-
-    # Получаем пропущенных игроков
-    skipped_ids = [
-        skip.receiver_id
-        for skip in Skip.query.filter_by(
-            sender_id=current_user.id
-        ).all()
-    ]
-
-    # Объединяем исключённых пользователей
-    excluded_ids = set(liked_ids + skipped_ids)
-
-    # Исключаем самого себя
-    query = User.query.filter(
-        User.id != current_user.id
-    )
-
-    # Исключаем лайкнутых и пропущенных
-    if excluded_ids:
-        query = query.filter(
-            ~User.id.in_(excluded_ids)
+    for candidate in candidates:
+        compatibility_result = calculate_compatibility(
+            current_user,
+            candidate
         )
 
-    players = query.order_by(
-        User.mmr.desc()
-    ).all()
+        score = compatibility_result["score"]
+
+        if score is not None:
+            ranked_candidates.append(
+                (score, candidate, compatibility_result)
+            )
+
+    # Сначала показываем наиболее совместимого игрока.
+    ranked_candidates.sort(
+        key=lambda item: (-item[0], item[1].id)
+    )
+
+    if ranked_candidates:
+        _, player, compatibility = ranked_candidates[0]
+
+    else:
+        # Если данных для расчёта недостаточно,
+        # сохраняем прежний подбор по MMR.
+        player = min(
+            candidates,
+            key=lambda candidate: (
+                candidate.mmr is None,
+                -(candidate.mmr or 0),
+                candidate.id
+            ),
+            default=None
+        )
+
+        compatibility = None
 
     return render_template(
         "discover.html",
-        players=players
+        player=player,
+        compatibility=compatibility
     )
 
 # =========================================

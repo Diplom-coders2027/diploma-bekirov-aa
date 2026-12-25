@@ -83,6 +83,31 @@
                     <span class="player-mmr">
                         {{ player.mmr }} MMR
                     </span>
+                    {% if compatibility %}
+
+                        <div class="player-compatibility">
+
+                            <strong>
+                                Совместимость: {{ compatibility.score }}%
+                            </strong>
+
+                            {% if compatibility.reasons %}
+
+                                <p>
+                                    Совпадает: {{ compatibility.reasons | join(", ") }}
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="player-compatibility">
+                            Недостаточно данных для оценки совместимости
+                        </div>
+
+                    {% endif %}
 
                 </div>
 
